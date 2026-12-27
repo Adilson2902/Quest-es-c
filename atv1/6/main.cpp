@@ -1,18 +1,16 @@
-#include <cstdio>
+#include <iostream>
 
 int main() {
-    int  idade= 0 , contador = 0, idadedigitada = 0;
-    do {
-        printf("Digite a idade  \n");
-        scanf("%i",&idadedigitada);
-        contador++;
-        idade = idade + idadedigitada;
-
-
-    } while (idadedigitada !=0);
-
-
-    printf("A media de idade é = %d",(idade/(contador-1)));
-
-    return 0;
+    std::cout << "Informe as idades. Digite 0 para encerrar.\n";
+    double soma = 0;
+    unsigned long long total = 0;
+    int idade;
+    while (std::cin >> idade && idade != 0) {
+        if (idade < 0) { std::cerr << "Idade negativa.\n"; return 1; }
+        soma += idade;
+        ++total;
+    }
+    if (std::cin.fail() && !std::cin.eof()) return 1;
+    if (total == 0) std::cout << "Nenhuma idade informada.\n";
+    else std::cout << "Média: " << soma / total << '\n';
 }

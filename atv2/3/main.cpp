@@ -1,25 +1,12 @@
-#include <cstdio>
-
-
+#include <iostream>
 
 int main() {
     int a = 1, b = 2;
-
-    int *A, *B;
-
-    A = &a;
-    B = &b;
-
-    printf("Valor para A \n");
-    scanf("%i", &a);
-    printf("Valor de A -> %i \n",a);
-
+    int* A = &a;
+    int* B = &b;
+    std::cout << "Valor de A: ";
+    if (!(std::cin >> a)) return 1;
+    std::cout << "Antes: " << A << " e " << B << '\n';
     B = A;
-
-    printf("End 1  -> %0.2x \n",A);
-    printf("End 2  -> %0.2x \n",B);
-
-
-
-    return 0;
+    std::cout << "Depois: " << A << " e " << B << "\nValor compartilhado: " << *B << '\n';
 }

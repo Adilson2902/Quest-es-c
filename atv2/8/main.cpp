@@ -1,21 +1,11 @@
-#include <cstdio>
 #include <cmath>
-
-double raiototal( double raio){
-
-    return ((4/3)* pow(raio,3));
-}
+#include <iomanip>
+#include <iostream>
 
 int main() {
-
     double raio;
-
-    printf("Digite o raio");
-    scanf("%lf",&raio);
-
-
-   printf("o raio de uma esfera é %.2lf" ,raiototal(raio));
-
-
-    return 0;
+    std::cout << "Raio da esfera: ";
+    if (!(std::cin >> raio) || raio < 0) return 1;
+    const double volume = 4.0 / 3.0 * std::acos(-1.0) * raio * raio * raio;
+    std::cout << "Volume: " << std::fixed << std::setprecision(2) << volume << '\n';
 }

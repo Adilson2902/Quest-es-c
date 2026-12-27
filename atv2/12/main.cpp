@@ -1,30 +1,12 @@
-#include <cstdio>
+#include <iostream>
 
-void  valorespositivos(int n){
-    if(n > 0) {
-
-
-        float fatorial = 1;
-
-
-        for (int i = n; i > 0; i--) {
-
-            fatorial = fatorial * (n * i);
-
-
-        }
-        printf(" fatorial de %i  é %.0f", n, fatorial);
-    }else{
-        printf("numero é negativo");
-    }
+unsigned long long fatorial(unsigned n) {
+    return n < 2 ? 1 : n * fatorial(n - 1);
 }
 
 int main() {
-    int n ;
-
-    printf("Digite um numero ");
-    scanf("%i",&n);
-
-    valorespositivos(n);
-    return 0;
+    int n;
+    std::cout << "Inteiro de 0 a 20: ";
+    if (!(std::cin >> n) || n < 0 || n > 20) return 1;
+    std::cout << n << "! = " << fatorial(n) << '\n';
 }

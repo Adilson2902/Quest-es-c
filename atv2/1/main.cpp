@@ -1,12 +1,9 @@
-#include <cstdio>
-#include <cstdlib>
+#include <iostream>
+#include <memory>
+
 int main() {
-    int *x;
-
-    x = (int *) malloc(1 );
-    printf("Valor  Int \n");
-    scanf("%i",&*x);
-
-    printf("end -> %x",x);
-    return 0;
+    auto x = std::make_unique<int>();
+    std::cout << "Inteiro: ";
+    if (!(std::cin >> *x)) return 1;
+    std::cout << "Valor: " << *x << "\nEndereço: " << x.get() << '\n';
 }

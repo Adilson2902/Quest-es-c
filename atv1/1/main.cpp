@@ -1,48 +1,22 @@
-#include <cstdio>
 #include <cmath>
-
+#include <iomanip>
+#include <iostream>
 
 int main() {
-  int resp ;
-  float raio;
-  double pi = M_PI;
-
-
-    do{
-        printf("\n------------------------  \n");
-        printf("       CALCULAR \n");
-        printf("------------------------- \n");
-        printf("1 - Comprimento da Esfera \n");
-        printf("2 - Area do Comprimento \n");
-        printf("3 - Volume de uma esfera \n");
-        scanf("%d",&resp);
-
-        switch (resp) {
-
-            case 1:
-                printf("Digite o raio \n");
-                scanf("%f",&raio);
-
-                printf("O comprimento de uma esfera é %f ",(2*(pi*raio)),"\n");
-                break;
-            case 2:
-                printf("Digite o raio \n");
-                scanf("%f",&raio);
-               printf("A área  de uma esfera é %f",(pow(pi*raio,2)));
-
-                break;
-
-            case 3:
-                printf("Digite o raio \n");
-                scanf("%f",&raio);
-                double volume =((pow(pi*raio,3))*0.75);
-
-                printf("o volume de uma esfera  é %f", volume);
-
-                break;
-        }
-
-
-  } while (resp != 0);
-    return 0;
+    const double pi = std::acos(-1.0);
+    std::cout << std::fixed << std::setprecision(6);
+    for (;;) {
+        std::cout << "1 Circunferência | 2 Área da esfera | 3 Volume da esfera | 0 Sair\n";
+        int opcao;
+        if (!(std::cin >> opcao)) return std::cin.eof() ? 0 : 1;
+        if (opcao == 0) return 0;
+        if (opcao < 1 || opcao > 3) { std::cerr << "Opção inválida.\n"; continue; }
+        double r;
+        std::cout << "Raio: ";
+        if (!(std::cin >> r) || r < 0) { std::cerr << "Raio inválido.\n"; return 1; }
+        if (opcao == 1) std::cout << 2 * pi * r;
+        if (opcao == 2) std::cout << 4 * pi * r * r;
+        if (opcao == 3) std::cout << 4.0 / 3.0 * pi * r * r * r;
+        std::cout << '\n';
+    }
 }

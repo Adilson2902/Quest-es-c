@@ -1,32 +1,9 @@
-#include <cstdio>
+#include <iostream>
+#include <numeric>
 
-
-int soma(int n[20]){
-
-    int valor = 0;
-    int i;
-    for(i =0;i<20;i++){
-
-        printf("Informe os numeros: %d ",i);
-        scanf("%d",&n[i]);
-
-        valor = valor + n[i];
-
-    }
-    printf("A soma dos valores ques estao em x  e: %d ", valor);
-
-
-}
-
-int main()
-{
-
-    int vetor[20];
-
-    soma(vetor);
-
-
-
-
-    return 0;
+int main() {
+    int numeros[20];
+    std::cout << "Informe 20 inteiros:\n";
+    for (int& numero : numeros) if (!(std::cin >> numero)) return 1;
+    std::cout << "Soma: " << std::accumulate(numeros, numeros + 20, 0LL) << '\n';
 }

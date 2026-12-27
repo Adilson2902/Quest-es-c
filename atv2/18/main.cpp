@@ -1,41 +1,20 @@
-#include <stdio.h>
-#include <stdlib.h>
-int vetornumeros(int vetor[30]){
-int quantidademaiorquezero = 0, menorquezero = 0;
-
-int A[30], B[30];
-    for (int i = 0; i < 30 ; ++i) {
-        if(vetor[i] > 0 ){
-            A[quantidademaiorquezero];
-            quantidademaiorquezero++;
-
-        }else{
-            B[menorquezero];
-            menorquezero++;
-        }
-
-    }
-
-
-
-
-
-    return  A, quantidademaiorquezero,B,menorquezero;
-
-}
+#include <iostream>
+#include <vector>
 
 int main() {
-int vetor[30];
-
-    for (int i = 0; i <30 ; ++i) {
-        printf("Digite Valores: ");
-        scanf("%i",vetor[i]);
-
+    std::vector<int> positivos, negativos;
+    int zeros = 0;
+    std::cout << "Informe 30 inteiros:\n";
+    for (int i = 0; i < 30; ++i) {
+        int valor;
+        if (!(std::cin >> valor)) return 1;
+        if (valor > 0) positivos.push_back(valor);
+        else if (valor < 0) negativos.push_back(valor);
+        else ++zeros;
     }
-
-
-int valores = vetornumeros(vetor);
-
-
-
+    std::cout << "Positivos (" << positivos.size() << "):";
+    for (int n : positivos) std::cout << ' ' << n;
+    std::cout << "\nNegativos (" << negativos.size() << "):";
+    for (int n : negativos) std::cout << ' ' << n;
+    std::cout << "\nZeros: " << zeros << '\n';
 }

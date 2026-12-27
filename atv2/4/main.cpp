@@ -1,16 +1,14 @@
-#include <cstdio>
-#include <string.h>
+#include <iostream>
+#include <string>
+
 int main() {
-
-   char  nome[30];
-
-        printf("Digite seu Nome");
-        scanf("%s",&nome);
-    int quantidade = strlen(nome);
-
-
-    for (int i = 0; i < quantidade; ++i) {
-    printf("%c \n",nome[i]);
+    std::string nome;
+    std::cout << "Digite seu nome:\n";
+    if (!std::getline(std::cin, nome) || nome.empty()) return 1;
+    // Mantém juntos os bytes de continuação de cada caractere UTF-8.
+    for (std::size_t i = 0; i < nome.size(); ++i) {
+        if (i && (static_cast<unsigned char>(nome[i]) & 0xc0) != 0x80) std::cout << '\n';
+        std::cout << nome[i];
     }
-
+    std::cout << '\n';
 }
