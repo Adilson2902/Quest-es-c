@@ -1,21 +1,13 @@
-#include <cstdio>
+#include <iostream>
 
 int main() {
-
-    int matriz[3][5];
-    int numeromaior1520=0;
-    for (int i = 0; i <3 ; ++i) {
-
-        for (int j = 0; j <5 ; ++j) {
-
-            printf("Digite um numero \n");
-            scanf("%i", &matriz[i][j]);
-            if(matriz[i][j] >=15 & matriz[i][j] <=20){
-                numeromaior1520++;
-            }
-
+    int matriz[3][5], total = 0;
+    std::cout << "Digite os 15 valores da matriz.\n";
+    for (auto& linha : matriz) {
+        for (int& valor : linha) {
+            if (!(std::cin >> valor)) return 1;
+            if (valor >= 15 && valor <= 20) ++total;
         }
     }
-
-    printf("A quantidade de numeros maiores que 15 e 20 é %i", numeromaior1520);
+    std::cout << "Valores entre 15 e 20, inclusive: " << total << '\n';
 }

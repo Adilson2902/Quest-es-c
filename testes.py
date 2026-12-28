@@ -5,6 +5,24 @@ import tempfile
 from pathlib import Path
 
 CASOS = {
+    '1/3': [('a 2', ['87.40']), ('b 2', ['79.50']), ('c 1', None), ('a -1', None)],
+    '1/4': [('2000000000', ['20000000000']), ('abc', None)],
+    '1/5': [('1 25 2 30 3 10 9', ['26.25', '34.50', '11.00']), ('1 100', ['112.00']), ('2 -2', None), ('2', None), ('0', None)],
+    '1/8': [('-1 0 2 3 4 5', ['Pares (3): 0 2 4', 'Ímpares (3): -1 3 5']), ('1 2', None)],
+    '1/9': [('14 15 20 21 0 14 15 20 21 0 14 15 20 21 0 ', ['inclusive: 6']), ('1', None)],
+    '2/5': [('0', ['Soma: 0']), ('2147483647', ['2305843008139952128']), ('-1', None)],
+    '2/6': [('1 59 59', ['7199']), ('0 60 0', None), ('1 2 -1', None)],
+    '2/7': [('1 2', ['Resultado: 0']), ('7 2', ['Resultado: 3']), ('-2147483648 -1', ['Resultado: 0']), ('1 0', None)],
+    '2/9': [('-1', ['Negativo']), ('0', ['Neutro']), ('1', ['Positivo']), ('x', None)],
+    '2/10': [('2 2', ['79.50']), ('1 0', None), ('abc', None)],
+    '2/19': [('2 2', ['79.50']), ('1 0', None), ('abc', None)],
+    '2/14': [('2', ['1.00\n2.00\n3.00']), ('-3', None), ('100001', None)],
+    '2/15': [('2', ['1.00\n2.00\n3.00']), ('-3', None), ('100001', None)],
+    '2/16': [('2 63', None), ('-2 63', ['-9223372036854775808']), ('-2 64', None), ('2 -1', None), ('-1 2147483647', ['Potência: -1']), ('0 0', ['Potência: 1'])],
+    '2/22': [('107', ['101 103 107']), ('10 108', ['101 103 107']), ('100', None)],
+    '2/25': [('', ['Maior elemento da diagonal principal'])],
+    '2/26': [('', ['Soma das linhas 7 a 10'])],
+
     "1/1": [("1 1 2 1 3 1 0", ["6.283185", "12.566371", "4.188790"]), ("1 -1", None)],
     "1/2": [("100 30", ["100.00"]), ("100 31", ["90.00"]), ("100 101", ["85.00"])],
     "1/6": [("0", ["Nenhuma idade"]), ("14 15 0", ["14.5"])],
@@ -47,6 +65,13 @@ def testar():
                         or "AddressSanitizer" in proc.stderr
                         or not all(trecho in proc.stdout for trecho in esperado or [])):
                     raise AssertionError((item, entrada, proc.returncode, proc.stdout, proc.stderr))
+                if item in ("2/25", "2/26"):
+                    linhas = proc.stdout.splitlines()
+                    matriz = [list(map(int, linha.split())) for linha in linhas[:10]]
+                    referencia = (max(matriz[i][i] for i in range(10)) if item == "2/25"
+                                  else sum(map(sum, matriz[6:])))
+                    if int(linhas[-1].split()[-1]) != referencia:
+                        raise AssertionError((item, referencia, proc.stdout))
             print(item, "OK")
     print(len(CASOS), "programas e", sum(map(len, CASOS.values())), "casos aprovados.")
 

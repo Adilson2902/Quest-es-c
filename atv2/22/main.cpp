@@ -1,48 +1,19 @@
-#include <cstdio>
+#include <iostream>
 
-
-
-void geradorNPrimos() {
-    int n, nMax, i, j, totalDivisores;
-    int vetorPrimos[3];
-    int contador = 0;
-    printf("Digite o limite superior para os numeros primos(Minimo 107): ");
-    scanf("%d", &nMax);
-
-
-    while(nMax < 107) {
-
-        printf("Digite o limite superior para os numeros primos(Minimo 107): ");
-        scanf("%d", &nMax);
-    }
-
-
-    for(i = 100; i <= nMax; i++) {
-        totalDivisores = 0;
-
-        for(j = 1; j <= i; j++) {
-            if(i % j == 0) {
-                totalDivisores++;
-            }
-        }
-
-        if(totalDivisores == 2) {
-            contador++;
-            printf("%4d ", i);
-
-        }
-
-        if(contador >= 3) {
-
-            break;
-
-        }
-    }
+bool primo(int n) {
+    if (n < 2) return false;
+    for (int d=2; d<=n/d; ++d) if (n%d == 0) return false;
+    return true;
 }
-
-int main(){
-
-    geradorNPrimos();
-
-
+int main() {
+    int limite;
+    do {
+        std::cout << "Limite superior, mínimo 107: ";
+        if (!(std::cin >> limite)) return 1;
+    } while (limite < 107);
+    int encontrados = 0;
+    for (int i=100; i<=limite && encontrados<3; ++i) {
+        if (primo(i)) { std::cout << i << ' '; ++encontrados; }
+    }
+    std::cout << '\n';
 }

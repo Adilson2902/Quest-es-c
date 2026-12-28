@@ -1,20 +1,8 @@
-#include <cstdio>
+#include <iostream>
 
 int main() {
-
     int numero;
-
-    printf("Digite um numero");
-    scanf("%i",&numero);
-
-    if(numero < 0){
-
-        printf("o Numero é negativo");
-    }else if( numero == 0){
-        printf("o Numero é neutro");
-    }else{
-        printf("o Numero é positivo");
-    }
-
-    return 0;
+    std::cout << "Digite um inteiro.\n";
+    if (!(std::cin >> numero)) return 1;
+    std::cout << (numero < 0 ? "Negativo" : numero == 0 ? "Neutro" : "Positivo") << '\n';
 }

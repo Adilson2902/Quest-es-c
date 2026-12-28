@@ -1,24 +1,12 @@
-#include <cstdio>
+#include <iomanip>
+#include <iostream>
 
-int valor(int n){
-
-    float soma=0;
-
-    for (float i=0;i <= n ;i++){
-
-        soma = soma + (n*n + 1.0) / (n + 3.0);
-
-        printf("%0.2f \n", soma);
-    }
-
-
-}
-
-int main(){
-
+int main() {
     int n;
-
-    printf("Informe um numero");
-    scanf("%d",&n);
-    valor(n);
+    std::cout << "Digite um inteiro de 0 a 100000.\n";
+    if (!(std::cin >> n) || n < 0 || n > 100000) return 1;
+    // A expressão original usa n fixo em todas as parcelas.
+    const double parcela = (1.0*n*n + 1) / (n + 3.0);
+    std::cout << std::fixed << std::setprecision(2);
+    for (int i=1; i<=n+1; ++i) std::cout << parcela*i << '\n';
 }

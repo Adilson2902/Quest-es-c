@@ -1,22 +1,11 @@
-#include <cstdio>
+#include <iostream>
 
-int segundostotal(int h, int m , int s){
-    return (h*3600)+(m*60)+s;
+long long segundostotal(int h, int m, int s) {
+    return h*3600LL + m*60 + s;
 }
-
 int main() {
-int hora = 0, minuto = 0,segundos = 0;
-
-
-printf("Digite a hora");
-scanf("%i", &hora);
-    printf("Digite o minuto");
-    scanf("%i", &minuto);
-
-    printf("Digite os segundos");
-    scanf("%i", &segundos);
-
-
-    printf("os segundos são %i", segundostotal(hora,minuto,segundos));
-
+    int h, m, s;
+    std::cout << "Duração em horas, minutos e segundos: ";
+    if (!(std::cin >> h >> m >> s) || h < 0 || m < 0 || m > 59 || s < 0 || s > 59) return 1;
+    std::cout << "Segundos: " << segundostotal(h,m,s) << '\n';
 }

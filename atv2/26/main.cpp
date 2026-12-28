@@ -1,44 +1,18 @@
-#include<cstdio>
-#include <cstdlib>
-#include <ctime>
+#include <algorithm>
+#include <iostream>
+#include <random>
 
-
-int main(){
-
-    printf("Gerando valores aleatorios \n");
-    printf("____\n");
-    int matriz[10][5];
-    int cont=0;
-    int soma = 0;
-
-
-
-    srand(time(NULL));
-
-    for(int i=0;i<10;i++){
-        for (int  x = 0; x < 5; x++)
-
-        {
-            matriz[i][x]=rand() % 20;
-
+int main() {
+    // Uma semente fixa permite repetir a conta com o mesmo compilador.
+    std::mt19937 gerador(42);
+    int total = 0;
+    for (int linha=0; linha<10; ++linha) {
+        for (int coluna=0; coluna<5; ++coluna) {
+            const int valor = static_cast<int>(gerador() % 20);
+            std::cout << valor << ' ';
+            if (linha >= 6) total += valor;
         }
+        std::cout << '\n';
     }
-
-    for(int x=0;x<10;x++){
-
-        for(int y=0;y<5;y++){
-            printf("%d ",matriz[x][y]);
-
-
-            if(x > 6) {
-                soma = soma + matriz[x][y];
-            }
-        }
-        printf("\n\n");
-    }
-
-
-
-    printf(" soma de todos os elementos localizados abaixo da sexta linha dessa matriz;: %d", soma);
-
+    std::cout << "Soma das linhas 7 a 10: " << total << '\n';
 }

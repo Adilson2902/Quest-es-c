@@ -1,25 +1,11 @@
-#include <cstdio>
+#include <iostream>
 
-int soma(int n){
-int somatotal = 0;
-
-    for (int i = 0; i <=n ; ++i) {
-        somatotal = somatotal + i;
-
-    }
-
-    return somatotal;
+long long soma(int n) {
+    return n * (n + 1LL) / 2;
 }
-
-
-int main(){
-
-    int n ;
-        printf("Digite o numero da soma \n");
-        scanf("%d",&n);
-
-      printf( "a soma dos valores é %i", soma(n));
-
-
-
+int main() {
+    int n;
+    std::cout << "Limite não negativo: ";
+    if (!(std::cin >> n) || n < 0) return 1;
+    std::cout << "Soma: " << soma(n) << '\n';
 }

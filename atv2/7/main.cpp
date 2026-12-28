@@ -1,22 +1,12 @@
-#include <cstdio>
+#include <iostream>
 
-int somatotal(int n, int n1){
-    if(n/n1 == 0){
-        return 0;
-    }else{
-        return n1+1;
-    }
+// Mantém a regra original usando uma divisão inteira em tipo mais largo.
+long long somatotal(int a, int b) {
+    return static_cast<long long>(a) / b == 0 ? 0 : b + 1LL;
 }
-
 int main() {
-    int n1 = 0 ;
-    int n2 = 0;
-
-    printf("Digite n1\n");
-    scanf("%i", &n1);
-    printf("Digite n2\n");
-    scanf("%i",&n2);
-
-    printf("%i", somatotal(n1,n2));
-
+    int a, b;
+    std::cout << "Dois inteiros com divisor não nulo: ";
+    if (!(std::cin >> a >> b) || b == 0) return 1;
+    std::cout << "Resultado: " << somatotal(a,b) << '\n';
 }

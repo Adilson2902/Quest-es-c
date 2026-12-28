@@ -1,8 +1,16 @@
-# 40 exercícios de programação em C++
+# Exercícios de programação em C e C++
 
 **C++ · Algoritmos**
 
 A coleção organiza os problemas por atividade e número. Cada pasta de exercício possui um programa independente com seu próprio ponto de entrada.
+
+## Testar as atividades 1 e 2
+
+Use `python3 testes.py` na raiz com g++ e Python 3. O verificador compila cada um dos 38 programas separadamente em uma pasta temporária. Defina `CXX` para usar outro compilador compatível com C++14.
+
+Os exercícios 2/25 e 2/26 usam semente fixa e a suíte recalcula os resultados a partir da matriz impressa. Em 2/7, a regra original devolve zero se a divisão inteira for zero e o divisor mais um caso contrário. O divisor deve ser diferente de zero. Em 2/16, o expoente é não negativo e a potência de expoente zero vale 1. As fórmulas de altura são apenas exercícios aritméticos.
+
+A suíte cobre as pastas atv1 e atv2. As atividades em C são independentes.
 
 ## Por onde começar
 

@@ -1,36 +1,16 @@
-#include <cstdio>
+#include <cmath>
+#include <iomanip>
+#include <iostream>
 
-float alt=0;
-int sexo ;
-
-float pesos(float alt, int sexo){
-
-
-    printf("Informe sua altura: ");
-    scanf("%f",&alt);
-    printf("Informe seu sexo: ");
-    scanf("%d",&sexo);
-
-
-    float pesoideal=0;
-
-    if ( sexo == 1 ){
-
-        pesoideal = (72.7 *alt)-58;
-
-
-    }else{
-
-        pesoideal = (62.1 *alt)-44.7;
-
+int main() {
+    int opcao;
+    double altura;
+    {
+        std::cout << "Altura em metros e fórmula (1 ou 2): ";
+        if (!(std::cin >> altura >> opcao)) return 1;
+        if ((opcao != 1 && opcao != 2) || !std::isfinite(altura) || altura <= 0) return 1;
+        double valor = opcao == 1 ? 72.7 * altura - 58 : 62.1 * altura - 44.7;
+        if (!std::isfinite(valor)) return 1;
+        std::cout << "Resultado do exercício: " << std::fixed << std::setprecision(2) << valor << '\n';
     }
-
-    printf("O peso ideal foi: %0.2f ",pesoideal);
-}
-int main()
-
-{
-
-
-    pesos(alt,sexo);
 }

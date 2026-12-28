@@ -1,58 +1,23 @@
-#include <cstdio>
+#include <cmath>
+#include <iomanip>
+#include <iostream>
 
 int main() {
-    int resp = 0;
-    float preco = 0 , precototal = 0;
-    do{
-        printf("--------------- \n" );
-        printf("1 - para Limpeza \n");
-        printf("2 - para  Alimentação \n");
-        printf("3 - para Vestuario \n");
-        printf("9 - para Sair \n");
-        scanf("%i", &resp);
-
-        switch (resp) {
-            case 1:
-                printf("Digite o preço \n");
-                scanf("%f \n", &preco);
-                if(preco <=25) {
-                        precototal = preco + (preco * 0.05);
-                    printf("%.2f \n",precototal);
-                }else{
-                    precototal = preco + (preco * 0.12);
-                    printf("%.2f \n",precototal);
-                }
-                break;
-
-            case 2:
-                printf("Digite o preço \n");
-                scanf("%f \n" , &preco);
-                if(preco <=25) {
-                    precototal = preco + (preco * 0.08);
-                    printf("%.2f \n",precototal);
-                }else{
-                    precototal = preco + (preco * 0.15);
-                    printf("%.2f \n",precototal);
-                }
-                break;
-
-
-            case 3:
-                printf("Digite o preço \n");
-                scanf("%f",& preco);
-                if(preco <=25) {
-                    precototal = preco + (preco * 0.10);
-                    printf("%.2f \n" ,precototal);
-                }else{
-                    precototal = preco + (preco * 0.18);
-                    printf("%.2f \n",precototal);
-                }
-                break;
-
-        }
-
-    }while(resp != 9);
-
-
-
+    const double taxas[][2] = {{0.05,0.12}, {0.08,0.15}, {0.10,0.18}};
+    std::cout << std::fixed << std::setprecision(2);
+    for (;;) {
+        int opcao;
+        double preco;
+        std::cout << "1 Limpeza | 2 Alimentação | 3 Vestuário | 9 Sair\n";
+        std::cin >> std::ws;
+        if (std::cin.eof()) return 0;
+        if (!(std::cin >> opcao)) return 1;
+        if (opcao == 9) return 0;
+        if (opcao < 1 || opcao > 3) return 1;
+        std::cout << "Preço: ";
+        if (!(std::cin >> preco) || !std::isfinite(preco) || preco < 0) return 1;
+        const double total = preco * (1 + taxas[opcao-1][preco > 25]);
+        if (!std::isfinite(total)) return 1;
+        std::cout << total << '\n';
+    }
 }

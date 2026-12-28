@@ -1,39 +1,17 @@
-#include <cstdio>
+#include <iostream>
+#include <vector>
 
 int main() {
-    int vet[6];
-    int quntpar = 0,quntimpar = 0;
-
-    for (int & i : vet) {
-
-        printf("digite o valor");
-        scanf("%i",&i);
-
+    std::vector<int> pares, impares;
+    std::cout << "Digite seis inteiros.\n";
+    for (int i=0; i<6; ++i) {
+        int valor;
+        if (!(std::cin >> valor)) return 1;
+        (valor % 2 == 0 ? pares : impares).push_back(valor);
     }
-    printf("numeros pares -->");
-    for (int i = 0; i <6 ; ++i) {
-
-
-        if(vet[i] %2 == 0){
-            printf(" %i ",vet[i]);
-            quntpar++;
-        }
-
-    }
-
-    printf("\n quantidade de pares -> %i \n",quntpar);
-    printf("\n numeros impares -->");
-
-    for (int i = 0; i <6 ; ++i) {
-
-
-        if(vet[i] %2 != 0){
-            printf(" %i ",vet[i]);
-            quntimpar++;
-        }
-
-    }
-
-    printf("\n quantidade de impares -> %i",quntimpar);
-
+    std::cout << "Pares (" << pares.size() << "):";
+    for (int n : pares) std::cout << ' ' << n;
+    std::cout << "\nÍmpares (" << impares.size() << "):";
+    for (int n : impares) std::cout << ' ' << n;
+    std::cout << '\n';
 }
